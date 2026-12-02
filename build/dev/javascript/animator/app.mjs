@@ -545,7 +545,9 @@ function view_game_controls(model) {
         $html.span(
           $List$Empty$const,
           listPrepend(
-            $html.text("arrows/WASD move · R restarts"),
+            $html.text(
+              "arrows/WASD move · Space dash · P pause · R restart · 1-4 difficulty",
+            ),
             $List$Empty$const,
           ),
         ),
@@ -585,7 +587,7 @@ function view_game_controls(model) {
           listPrepend(
             $attr.attribute(
               "title",
-              "Steer a dot with the arrow keys and dodge the paths",
+              "Steer a dot with the arrow keys, dodge the paths and hunters, and grab orbs",
             ),
             listPrepend($event.on_click(Msg$StartGame$const), $List$Empty$const),
           ),
@@ -831,10 +833,10 @@ export function main() {
       "Pattern match failed, no pattern matched the value.",
       {
         value: $,
-        start: 13296,
-        end: 13345,
-        pattern_start: 13307,
-        pattern_end: 13312
+        start: 13362,
+        end: 13411,
+        pattern_start: 13373,
+        pattern_end: 13378
       }
     )
   }

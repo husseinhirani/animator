@@ -51,6 +51,26 @@ function from_examples() {
   return new Library(selected, drawings);
 }
 
+/**
+ * Append any example the saved library doesn't have a drawing of that name
+ * for, so examples added after the library was first saved still show up. A
+ * drawing the user already has is never changed.
+ * 
+ * @ignore
+ */
+function add_missing_examples(library) {
+  let missing = $list.filter(
+    $examples.all,
+    (example) => {
+      return !$list.any(
+        library.drawings,
+        (d) => { return d[0] === example[0]; },
+      );
+    },
+  );
+  return new Library(library.selected, $list.append(library.drawings, missing));
+}
+
 function find_drawing(drawings, name) {
   return $list.find_map(
     drawings,
@@ -130,7 +150,7 @@ export function load() {
     let $1 = decode_library(raw);
     if ($1 instanceof Ok) {
       let library = $1[0];
-      return normalize(library);
+      return normalize(add_missing_examples(library));
     } else {
       return from_examples();
     }
